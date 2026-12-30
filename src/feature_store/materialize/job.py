@@ -3,19 +3,20 @@
 from __future__ import annotations
 
 import time
+from typing import Any
 
 from feature_store.domain.models import FeatureView, MaterializationRun
 from feature_store.offline.store import OfflineStore
-from feature_store.online.store import InMemoryOnlineStore
 
 
 def materialize(
     view: FeatureView,
     offline: OfflineStore,
-    online: InMemoryOnlineStore,
+    online: Any,
     *,
     run_id: str | None = None,
 ) -> MaterializationRun:
+    """Copy latest offline values into any online store (memory or Redis)."""
     started = time.time()
     rid = run_id or f"mat-{int(started)}"
     try:
